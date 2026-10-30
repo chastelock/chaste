@@ -152,6 +152,7 @@ where
         let package_json_contents = file_getter(if *importer_path == "." {
             root_dir.join(PACKAGE_JSON_FILENAME)
         } else {
+            // This allows path traversal, in line with pnpm
             root_dir.join(importer_path).join(PACKAGE_JSON_FILENAME)
         })?;
         let package_json: types::PackageJson = serde_json::from_str(&package_json_contents)?;
