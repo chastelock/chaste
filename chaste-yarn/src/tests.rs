@@ -575,54 +575,67 @@ test_workspaces!(
     }
 );
 
-test_workspaces!(
-    resolutions,
-    |chastefile: Chastefile<Meta>, lv: u8, implem: Implem| {
-        let [(path_pid, path_pkg)] = *chastefile
-            .packages_with_ids()
-            .into_iter()
-            .filter(|(_pid, p)| p.name().is_some_and(|n| n == "path-to-regexp"))
-            .collect::<Vec<(PackageID, &Package)>>()
-        else {
-            panic!();
-        };
-        assert_eq!(path_pkg.version().unwrap().to_string(), "0.1.12");
-        assert_eq!(path_pkg.source_type(), Some(PackageSourceType::Npm));
-        let path_svss = chastefile
-            .package_dependents(path_pid)
-            .into_iter()
-            .map(|d| d.svs().unwrap().as_ref())
-            .collect::<Vec<&str>>();
-        assert_eq!(path_svss, [if implem == Berry && lv >= 8 { "npm:0.1.10" } else { "0.1.10" }]);
+test_workspaces!(resolutions, |chastefile: Chastefile<Meta>,
+                               lv: u8,
+                               implem: Implem| {
+    let [(path_pid, path_pkg)] = *chastefile
+        .packages_with_ids()
+        .into_iter()
+        .filter(|(_pid, p)| p.name().is_some_and(|n| n == "path-to-regexp"))
+        .collect::<Vec<(PackageID, &Package)>>()
+    else {
+        panic!();
+    };
+    assert_eq!(path_pkg.version().unwrap().to_string(), "0.1.12");
+    assert_eq!(path_pkg.source_type(), Some(PackageSourceType::Npm));
+    let path_svss = chastefile
+        .package_dependents(path_pid)
+        .into_iter()
+        .map(|d| d.svs().unwrap().as_ref())
+        .collect::<Vec<&str>>();
+    assert_eq!(
+        path_svss,
+        [if implem == Berry && lv >= 8 {
+            "npm:0.1.10"
+        } else {
+            "0.1.10"
+        }]
+    );
 
-        let [(scwm_pid, scwm_pkg)] = *chastefile
-            .packages_with_ids()
-            .into_iter()
-            .filter(|(_pid, p)| p.name().is_some_and(|n| n == "side-channel-weakmap"))
-            .collect::<Vec<(PackageID, &Package)>>()
-        else {
-            panic!();
-        };
-        assert_eq!(scwm_pkg.version().unwrap().to_string(), "1.0.1");
-        assert_eq!(
-            scwm_pkg.source_type(),
-            if lv == 1 {
-                // TODO: Recognize as tarball
-                None
-            } else {
-                Some(PackageSourceType::TarballURL)
-            }
-        );
-        let scwm_svss = chastefile
-            .package_dependents(scwm_pid)
-            .into_iter()
-            .map(|d| d.svs().unwrap().as_ref())
-            .collect::<Vec<&str>>();
-        assert_eq!(scwm_svss, [if implem == Berry && lv >= 8 { "npm:^1.0.2" } else { "^1.0.2" }]);
+    let [(scwm_pid, scwm_pkg)] = *chastefile
+        .packages_with_ids()
+        .into_iter()
+        .filter(|(_pid, p)| p.name().is_some_and(|n| n == "side-channel-weakmap"))
+        .collect::<Vec<(PackageID, &Package)>>()
+    else {
+        panic!();
+    };
+    assert_eq!(scwm_pkg.version().unwrap().to_string(), "1.0.1");
+    assert_eq!(
+        scwm_pkg.source_type(),
+        if lv == 1 {
+            // TODO: Recognize as tarball
+            None
+        } else {
+            Some(PackageSourceType::TarballURL)
+        }
+    );
+    let scwm_svss = chastefile
+        .package_dependents(scwm_pid)
+        .into_iter()
+        .map(|d| d.svs().unwrap().as_ref())
+        .collect::<Vec<&str>>();
+    assert_eq!(
+        scwm_svss,
+        [if implem == Berry && lv >= 8 {
+            "npm:^1.0.2"
+        } else {
+            "^1.0.2"
+        }]
+    );
 
-        Ok(())
-    }
-);
+    Ok(())
+});
 
 test_workspaces!(
     [Berry(6), Berry(8), Berry(9), Berry(10), Zpm(9)],
