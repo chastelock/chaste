@@ -13,8 +13,8 @@ categories.workspace = true
 repository.workspace = true
 
 [dependencies]
+anxiolytique.workspace = true
 nodejs-semver.workspace = true
 nom.workspace = true
 percent-encoding.workspace = true
-ssri.workspace = true
 thiserror.workspace = true
