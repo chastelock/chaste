@@ -399,8 +399,8 @@ test_workspaces!(
         let [(acorn7_pid, acorn7), (acorn8_pid, acorn8)] = *acorns else {
             panic!();
         };
-        assert_eq!(acorn7.version().unwrap().major, 7);
-        assert_eq!(acorn8.version().unwrap().major, 8);
+        assert_eq!(acorn7.version().unwrap().major(), 7);
+        assert_eq!(acorn8.version().unwrap().major(), 8);
 
         assert!(chastefile
             .package_dependencies(acg_pid)
