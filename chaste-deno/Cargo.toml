@@ -13,5 +13,6 @@ license.workspace = true
 categories.workspace = true
 repository.workspace = true
 exclude.workspace = true
+rust-version.workspace = true
 
 [dependencies]

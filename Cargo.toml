@@ -20,6 +20,7 @@ members = [
 version = "0.6.0"
 authors = ["The Chaste Authors"]
 license = "Apache-2.0 OR BSD-2-Clause"
+rust-version = "1.93.0"
 categories = ["parser-implementations", "data-structures"]
 repository = "https://codeberg.org/selfisekai/chaste"
 exclude = ["/test_workspaces", "/tests", "tests.rs"]
