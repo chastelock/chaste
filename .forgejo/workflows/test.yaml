@@ -11,9 +11,12 @@ jobs:
   test:
     runs-on: codeberg-medium
     container:
-      image: codeberg.org/chaste/rust:1.93.0-alpine3.23-nextest0.9.124-tarpaulin0.35.1
+      image: ${{ matrix.image }}
     strategy:
       matrix:
+        image:
+          - codeberg.org/chaste/rust:1.93.0-alpine3.23-nextest0.9.124-deny0.21.0
+          - codeberg.org/chaste/rust:1.97.1-alpine3.24-nextest0.9.124-deny0.22.1
         feature_flags:
           - ''
           - '--no-default-features'
@@ -35,3 +38,5 @@ jobs:
           fi
         env:
           feature_flags: ${{ matrix.feature_flags }}
+      - name: Check cargo-deny
+        run: cargo deny check
