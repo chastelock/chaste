@@ -3,16 +3,16 @@
 
 [package]
 name = "chaste-pnpm"
-description = "Parser for pnpm lockfiles"
-edition = "2021"
-keywords = ["lockfile", "pnpm"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-categories.workspace = true
-repository.workspace = true
-exclude.workspace = true
+edition = "2021"
 rust-version.workspace = true
+description = "Parser for pnpm lockfiles"
+repository.workspace = true
+license.workspace = true
+keywords = ["lockfile", "pnpm"]
+categories.workspace = true
+exclude.workspace = true
 
 [features]
 default = []
@@ -22,12 +22,12 @@ fuzzing = ["dep:arbitrary"]
 [dependencies]
 chaste-types.workspace = true
 nom.workspace = true
-serde = { features = ["derive"], workspace = true }
+serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 serde_norway.workspace = true
 thiserror.workspace = true
 
 [dependencies.arbitrary]
-optional = true
 workspace = true
 features = ["derive"]
+optional = true

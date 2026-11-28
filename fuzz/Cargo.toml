@@ -4,75 +4,78 @@
 [package]
 name = "chaste-fuzz"
 version = "0.0.0"
-publish = false
-edition = "2021"
 authors.workspace = true
-license.workspace = true
+edition = "2021"
 repository.workspace = true
+license.workspace = true
+publish = false
 
 [package.metadata]
 cargo-fuzz = true
 
+[[bin]]
+bench = false
+doc = false
+name = "bun-parse"
+path = "fuzz_targets/bun/parse.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "npm-parse"
+path = "fuzz_targets/npm/parse.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "pnpm-parse"
+path = "fuzz_targets/pnpm/parse.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "types-module_path"
+path = "fuzz_targets/types/module_path.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "types-name"
+path = "fuzz_targets/types/name.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "types-svs"
+path = "fuzz_targets/types/svs.rs"
+test = false
+
+[[bin]]
+bench = false
+doc = false
+name = "yarn-parse"
+path = "fuzz_targets/yarn/parse.rs"
+test = false
+
 [dependencies]
-libfuzzer-sys = "0.4"
 arbitrary.workspace = true
+libfuzzer-sys = "0.4"
 
 chaste-bun = { workspace = true, features = ["fuzzing"] }
 chaste-npm = { workspace = true, features = ["fuzzing"] }
 chaste-pnpm = { workspace = true, features = ["fuzzing"] }
 chaste-types.workspace = true
-chaste-yarn = { workspace = true, features = [
-    "berry",
-    "classic",
-    "zpm",
-    "fuzzing",
-] }
-
-[[bin]]
-name = "bun-parse"
-path = "fuzz_targets/bun/parse.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "npm-parse"
-path = "fuzz_targets/npm/parse.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "pnpm-parse"
-path = "fuzz_targets/pnpm/parse.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "types-module_path"
-path = "fuzz_targets/types/module_path.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "types-name"
-path = "fuzz_targets/types/name.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "types-svs"
-path = "fuzz_targets/types/svs.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "yarn-parse"
-path = "fuzz_targets/yarn/parse.rs"
-test = false
-doc = false
-bench = false
+chaste-yarn = {
+    workspace = true,
+    features = [
+        "berry",
+        "classic",
+        "fuzzing",
+        "zpm",
+    ]
+}

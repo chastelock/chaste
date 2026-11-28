@@ -3,16 +3,16 @@
 
 [package]
 name = "chaste-bun"
-description = "Parser for bun lockfiles"
-edition = "2021"
-keywords = ["lockfile", "bun"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-categories.workspace = true
-repository.workspace = true
-exclude.workspace = true
+edition = "2021"
 rust-version.workspace = true
+description = "Parser for bun lockfiles"
+repository.workspace = true
+license.workspace = true
+keywords = ["bun", "lockfile"]
+categories.workspace = true
+exclude.workspace = true
 
 [features]
 fuzzing = ["dep:arbitrary"]
@@ -25,8 +25,8 @@ thiserror.workspace = true
 
 [dependencies.arbitrary]
 workspace = true
-optional = true
 features = ["derive"]
+optional = true
 
 [dependencies.serde]
 workspace = true

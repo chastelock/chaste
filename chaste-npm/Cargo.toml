@@ -3,16 +3,16 @@
 
 [package]
 name = "chaste-npm"
-description = "Parser for npm lockfiles"
-edition = "2021"
-keywords = ["lockfile", "npm"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-categories.workspace = true
-repository.workspace = true
-exclude.workspace = true
+edition = "2021"
 rust-version.workspace = true
+description = "Parser for npm lockfiles"
+repository.workspace = true
+license.workspace = true
+keywords = ["lockfile", "npm"]
+categories.workspace = true
+exclude.workspace = true
 
 [features]
 fuzzing = ["dep:arbitrary"]
@@ -23,9 +23,9 @@ serde_json.workspace = true
 thiserror.workspace = true
 
 [dependencies.arbitrary]
-optional = true
 workspace = true
 features = ["derive"]
+optional = true
 
 [dependencies.serde]
 workspace = true

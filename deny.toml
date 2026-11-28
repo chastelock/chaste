@@ -5,39 +5,39 @@
 
 [graph]
 targets = [
-  { triple = "x86_64-unknown-linux-musl" },
-  { triple = "x86_64-unknown-linux-musl", features = ["default"] },
-  { triple = "x86_64-unknown-linux-gnu" },
-  { triple = "x86_64-unknown-linux-gnu", features = ["default"] },
-  { triple = "armv7-unknown-linux-musleabihf" },
-  { triple = "armv7-unknown-linux-musleabihf", features = ["default"] },
-  { triple = "aarch64-unknown-linux-musl" },
-  { triple = "aarch64-unknown-linux-musl", features = ["default"] },
-  { triple = "loongarch64-unknown-linux-musl" },
-  { triple = "loongarch64-unknown-linux-musl", features = ["default"] },
-  { triple = "powerpc64le-unknown-linux-musl" },
-  { triple = "powerpc64le-unknown-linux-musl", features = ["default"] },
-  { triple = "riscv64-unknown-linux-musl" },
-  { triple = "riscv64-unknown-linux-musl", features = ["default"] },
+    { triple = "x86_64-unknown-linux-musl" },
+    { triple = "x86_64-unknown-linux-musl", features = ["default"] },
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "x86_64-unknown-linux-gnu", features = ["default"] },
+    { triple = "armv7-unknown-linux-musleabihf" },
+    { triple = "armv7-unknown-linux-musleabihf", features = ["default"] },
+    { triple = "aarch64-unknown-linux-musl" },
+    { triple = "aarch64-unknown-linux-musl", features = ["default"] },
+    { triple = "loongarch64-unknown-linux-musl" },
+    { triple = "loongarch64-unknown-linux-musl", features = ["default"] },
+    { triple = "powerpc64le-unknown-linux-musl" },
+    { triple = "powerpc64le-unknown-linux-musl", features = ["default"] },
+    { triple = "riscv64-unknown-linux-musl" },
+    { triple = "riscv64-unknown-linux-musl", features = ["default"] },
 ]
 no-default-features = true
 
 [licenses]
 allow = [
-  "Apache-2.0",
-  "BSD-3-Clause",
-  "BSL-1.0",  # Boost Software License
-  "ISC",
-  "MIT",
-  "Unicode-3.0",
-  "Unicode-DFS-2016",
-  "Unlicense",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSL-1.0",  # Boost Software License
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Unlicense",
 ]
 confidence-threshold = 0.8
 exceptions = [
-  # Annoying compliance: "Redistributions in binary form must reproduce" the copyright notice,
-  # but since this is a fuzzing-only dependency, it's unlikely for a build to ever be distributed.
-  { allow = ["NCSA"], crate = "libfuzzer-sys" },
+    # Annoying compliance: "Redistributions in binary form must reproduce" the copyright notice,
+    # but since this is a fuzzing-only dependency, it's unlikely for a build to ever be distributed.
+    { allow = ["NCSA"], crate = "libfuzzer-sys" },
 ]
 
 [bans]
@@ -48,9 +48,9 @@ workspace-default-features = "allow"
 external-default-features = "allow"
 
 deny = [
-  "webpki-ccadb",
-  "webpki-root-certs",
-  "webpki-roots",
+    "webpki-ccadb",
+    "webpki-root-certs",
+    "webpki-roots",
 ]
 
 # It is possible to deny crate features https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html#features

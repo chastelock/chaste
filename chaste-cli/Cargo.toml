@@ -3,20 +3,16 @@
 
 [package]
 name = "chaste-cli"
-edition = "2021"
-description = "Parser for npmjs lockfiles (cli)"
-categories = ["command-line-utilities", "development-tools"]
-keywords = ["lockfile", "npmjs", "npm", "yarn", "pnpm"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-repository.workspace = true
-exclude.workspace = true
+edition = "2021"
 rust-version.workspace = true
-
-[[bin]]
-name = "chaste"
-path = "src/main.rs"
+description = "Parser for npmjs lockfiles (cli)"
+repository.workspace = true
+license.workspace = true
+keywords = ["lockfile", "npm", "npmjs", "pnpm", "yarn"]
+categories = ["command-line-utilities", "development-tools"]
+exclude.workspace = true
 
 [features]
 default = ["bun", "npm", "pnpm", "yarn"]
@@ -24,10 +20,14 @@ default = ["bun", "npm", "pnpm", "yarn"]
 bun = ["chaste/bun"]
 npm = ["chaste/npm"]
 pnpm = ["chaste/pnpm"]
-yarn = ["chaste/yarn", "yarn-zpm", "yarn-berry", "yarn-classic"]
-yarn-zpm = ["chaste/yarn-zpm"]
+yarn = ["chaste/yarn", "yarn-berry", "yarn-classic", "yarn-zpm"]
 yarn-berry = ["chaste/yarn-berry"]
 yarn-classic = ["chaste/yarn-classic"]
+yarn-zpm = ["chaste/yarn-zpm"]
+
+[[bin]]
+name = "chaste"
+path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true

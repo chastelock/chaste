@@ -19,24 +19,24 @@ members = [
 [workspace.package]
 version = "0.6.0"
 authors = ["The Chaste Authors"]
-license = "Apache-2.0 OR BSD-2-Clause"
 rust-version = "1.93.0"
-categories = ["parser-implementations", "data-structures"]
 repository = "https://codeberg.org/selfisekai/chaste"
+license = "Apache-2.0 OR BSD-2-Clause"
+categories = ["data-structures", "parser-implementations"]
 exclude = ["/test_workspaces", "/tests", "tests.rs"]
 
 [workspace.dependencies]
-chaste = { version = "=0.6.0", default-features = false, path = "chaste" }
-chaste-bun = { version = "=0.6.0", default-features = false, path = "chaste-bun" }
-chaste-npm = { version = "=0.6.0", default-features = false, path = "chaste-npm" }
-chaste-types = { version = "=0.6.0", default-features = false, path = "chaste-types" }
-chaste-pnpm = { version = "=0.6.0", default-features = false, path = "chaste-pnpm" }
-chaste-yarn = { version = "=0.6.0", default-features = false, path = "chaste-yarn" }
+chaste = { path = "chaste", version = "=0.6.0", default-features = false }
+chaste-bun = { path = "chaste-bun", version = "=0.6.0", default-features = false }
+chaste-npm = { path = "chaste-npm", version = "=0.6.0", default-features = false }
+chaste-pnpm = { path = "chaste-pnpm", version = "=0.6.0", default-features = false }
+chaste-types = { path = "chaste-types", version = "=0.6.0", default-features = false }
+chaste-yarn = { path = "chaste-yarn", version = "=0.6.0", default-features = false }
 
-yarn-state = { version = "0.1.2", default-features = false, path = "yarn-state" }
+yarn-state = { path = "yarn-state", version = "0.1.2", default-features = false }
 
-anyhow = "1.0"
 anxiolytique = { version = "10.0.0-rc.0", default-features = false }
+anyhow = "1.0"
 arbitrary = "1"
 argh = "0.1"
 assert_cmd = "2.0"

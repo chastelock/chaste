@@ -3,15 +3,15 @@
 
 [package]
 name = "chaste-types"
-description = "Parser for npmjs lockfiles (types package)"
-edition = "2021"
-keywords = ["chaste", "lockfile"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-categories.workspace = true
-repository.workspace = true
+edition = "2021"
 rust-version.workspace = true
+description = "Parser for npmjs lockfiles (types package)"
+repository.workspace = true
+license.workspace = true
+keywords = ["chaste", "lockfile"]
+categories.workspace = true
 
 [dependencies]
 anxiolytique.workspace = true

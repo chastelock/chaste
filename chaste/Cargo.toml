@@ -3,16 +3,16 @@
 
 [package]
 name = "chaste"
-description = "Parser for npmjs lockfiles"
-edition = "2021"
-keywords = ["lockfile", "npm"]
 version.workspace = true
 authors.workspace = true
-license.workspace = true
-categories.workspace = true
-repository.workspace = true
-exclude.workspace = true
+edition = "2021"
 rust-version.workspace = true
+description = "Parser for npmjs lockfiles"
+repository.workspace = true
+license.workspace = true
+keywords = ["lockfile", "npm"]
+categories.workspace = true
+exclude.workspace = true
 
 [features]
 default = ["bun", "npm", "pnpm", "yarn"]
@@ -20,10 +20,10 @@ default = ["bun", "npm", "pnpm", "yarn"]
 bun = ["dep:chaste-bun"]
 npm = ["dep:chaste-npm"]
 pnpm = ["dep:chaste-pnpm"]
-yarn = ["yarn-zpm", "yarn-berry", "yarn-classic"]
-yarn-zpm = ["dep:chaste-yarn", "chaste-yarn/zpm"]
+yarn = ["yarn-berry", "yarn-classic", "yarn-zpm"]
 yarn-berry = ["dep:chaste-yarn", "chaste-yarn/berry"]
 yarn-classic = ["dep:chaste-yarn", "chaste-yarn/classic"]
+yarn-zpm = ["dep:chaste-yarn", "chaste-yarn/zpm"]
 
 [dependencies]
 chaste-types.workspace = true
@@ -43,5 +43,5 @@ optional = true
 
 [dependencies.chaste-yarn]
 workspace = true
-optional = true
 default-features = false
+optional = true
