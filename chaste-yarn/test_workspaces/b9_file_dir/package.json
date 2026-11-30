@@ -1,0 +1,9 @@
+{
+  "name": "@chastelock/testcase",
+  "version": "0.1.0",
+  "dependencies": {
+    "basic": "file:../c1_basic",
+    "ligma-api": "../c1_workspace_basic/ligma-api"
+  },
+  "packageManager": "yarn@4.14.0"
+}

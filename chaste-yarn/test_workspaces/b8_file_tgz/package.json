@@ -1,0 +1,9 @@
+{
+  "name": "@chastelock/testcase",
+  "version": "0.1.0",
+  "dependencies": {
+    "basic": "file:basic.tar.gz",
+    "ligma-api": "./ligma.tgz"
+  },
+  "packageManager": "yarn@4.13.0"
+}

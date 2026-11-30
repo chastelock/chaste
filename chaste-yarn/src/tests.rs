@@ -64,6 +64,14 @@ macro_rules! test_workspaces {
     ([Classic(1)], $name:ident, $solver:expr) => {
         test_workspace!(Classic(1), $name, $solver);
     };
+    ([Classic(1), Berry(6), Berry(8), Berry(9), Berry(10), Zpm(9)], $name:ident, $solver:expr) => {
+        test_workspace!(Classic(1), $name, $solver);
+        test_workspace!(Berry(6), $name, $solver);
+        test_workspace!(Berry(8), $name, $solver);
+        test_workspace!(Berry(9), $name, $solver);
+        test_workspace!(Berry(10), $name, $solver);
+        test_workspace!(Zpm(9), $name, $solver);
+    };
     ([Berry(4), Berry(6), Berry(8), Berry(9), Berry(10)], $name:ident, $solver:expr) => {
         test_workspace!(Berry(4), $name, $solver);
         test_workspace!(Berry(6), $name, $solver);
@@ -89,6 +97,58 @@ test_workspaces!(basic, |chastefile: Chastefile<Meta>,
         .iter()
         .map(|d| chastefile.package(d.on))
         .all(|p| p.source_type() == Some(PackageSourceType::Npm)));
+    Ok(())
+});
+
+test_workspaces!(
+    [Classic(1), Berry(6), Berry(8), Berry(9), Berry(10), Zpm(9)],
+    file_dir,
+    |chastefile: Chastefile<Meta>, _lv: u8, _implem: Implem| {
+        let mut root_deps: Vec<_> = chastefile
+            .root_package_dependencies()
+            .into_iter()
+            .map(|d| (d, chastefile.package(d.on)))
+            .collect();
+        root_deps.sort_unstable_by_key(|(_, p)| p.name());
+        let [(basic_dep, basic_pkg), (_ligma_dep, ligma_pkg)] = *root_deps else {
+            panic!();
+        };
+        // package.json in the tarball indicates @chastelock/test__v3_basic,
+        // but this is not in the lockfiles.
+        assert_eq!(basic_dep.alias_name(), None);
+        assert_eq!(basic_pkg.name().unwrap(), "basic");
+        assert_eq!(basic_pkg.source_type(), Some(PackageSourceType::Directory));
+        assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+        assert_eq!(ligma_pkg.source_type(), Some(PackageSourceType::Directory));
+        Ok(())
+    }
+);
+
+test_workspaces!(file_tgz, |chastefile: Chastefile<Meta>,
+                            _lv: u8,
+                            _implem: Implem| {
+    let mut root_deps: Vec<_> = chastefile
+        .root_package_dependencies()
+        .into_iter()
+        .map(|d| (d, chastefile.package(d.on)))
+        .collect();
+    root_deps.sort_unstable_by_key(|(_, p)| p.name());
+    let [(basic_dep, basic_pkg), (_ligma_dep, ligma_pkg)] = *root_deps else {
+        panic!();
+    };
+    // package.json in the tarball indicates @chastelock/test__v3_basic,
+    // but this is not in the lockfiles.
+    assert_eq!(basic_dep.alias_name(), None);
+    assert_eq!(basic_pkg.name().unwrap(), "basic");
+    assert_eq!(
+        basic_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
+    assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+    assert_eq!(
+        ligma_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
     Ok(())
 });
 
