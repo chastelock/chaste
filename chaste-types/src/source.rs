@@ -10,6 +10,10 @@ pub enum PackageSourceType {
     TarballURL,
     /// Git repository.
     Git,
+    /// Path to tarball in filesystem
+    TarballFile,
+    /// Path to a directory
+    Directory,
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -34,6 +38,16 @@ pub enum PackageSource {
         // TODO: not url::URL, this can be SSH
         url: String,
     },
+
+    TarballFile {
+        /// Relative to package root
+        path: String,
+    },
+
+    Directory {
+        /// Relative to package root
+        path: String,
+    },
 }
 
 impl PackageSource {
@@ -42,6 +56,8 @@ impl PackageSource {
             PackageSource::Npm => PackageSourceType::Npm,
             PackageSource::TarballURL { .. } => PackageSourceType::TarballURL,
             PackageSource::Git { .. } => PackageSourceType::Git,
+            PackageSource::TarballFile { .. } => PackageSourceType::TarballFile,
+            PackageSource::Directory { .. } => PackageSourceType::Directory,
         }
     }
 }
