@@ -7,4 +7,6 @@
 #[non_exhaustive]
 pub enum QuirksMode {
     Yarn(u8),
+    Npm,
+    Bun,
 }

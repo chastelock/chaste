@@ -9,7 +9,7 @@ use chaste_types::{
     package_name_str, Chastefile, ChastefileBuilder, Checksums, DependencyBuilder, DependencyKind,
     InstallationBuilder, Integrity, LockfileVersion, ModulePath, PackageBuilder, PackageDerivation,
     PackageDerivationMetaBuilder, PackageID, PackageName, PackagePatchBuilder, PackageSource,
-    ProviderMeta, SourceVersionSpecifier, SourceVersionSpecifierKind,
+    ProviderMeta, QuirksMode, SourceVersionSpecifier, SourceVersionSpecifierKind,
 };
 use nom::{
     bytes::complete::tag,
@@ -148,7 +148,8 @@ fn parse_contents(bun_lock: BunLock) -> Result<Chastefile<Meta>> {
             {
                 *pid
             } else {
-                let sm_svs = SourceVersionSpecifier::new(sv_marker.to_string())?;
+                let sm_svs =
+                    SourceVersionSpecifier::with_quirks(sv_marker.to_string(), QuirksMode::Bun)?;
                 let patch_path = bun_lock.patched_dependencies.get(descriptor);
                 let pkg_name = PackageName::new(package_name.to_string())?;
                 let mut patched_pkg_builder = if patch_path.is_some() {
@@ -279,7 +280,10 @@ fn parse_contents(bun_lock: BunLock) -> Result<Chastefile<Meta>> {
                         }) {
                         Some(dep_pid) => {
                             let mut dep = DependencyBuilder::new(kind, pid, *dep_pid);
-                            dep.svs(SourceVersionSpecifier::new(dep_svs.to_string())?);
+                            dep.svs(SourceVersionSpecifier::with_quirks(
+                                dep_svs.to_string(),
+                                QuirksMode::Bun,
+                            )?);
                             chastefile.add_dependency(dep.build());
                         }
                         None if kind.is_optional() => {}
@@ -323,7 +327,10 @@ fn parse_contents(bun_lock: BunLock) -> Result<Chastefile<Meta>> {
                 }) {
                     Some(dep_pid) => {
                         let mut dep = DependencyBuilder::new(kind, pid, *dep_pid);
-                        dep.svs(SourceVersionSpecifier::new(dep_svs.to_string())?);
+                        dep.svs(SourceVersionSpecifier::with_quirks(
+                            dep_svs.to_string(),
+                            QuirksMode::Bun,
+                        )?);
                         if aliased_pids.contains(dep_pid) {
                             dep.alias_name(PackageName::new(dep_name.to_string())?);
                         }

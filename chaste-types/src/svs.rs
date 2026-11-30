@@ -136,6 +136,14 @@ fn file(input: &str) -> Option<SourceVersionSpecifierPositions> {
     })
 }
 
+/// Bun and npm only, fallback if others fail
+fn file_suffixed(input: &str) -> Option<SourceVersionSpecifierPositions> {
+    if !input.contains("/") && TARBALL_SUFFIXES.iter().any(|s| input.ends_with(s)) {
+        return Some(SourceVersionSpecifierPositions::TarballFile { type_prefix_end: 0 });
+    }
+    None
+}
+
 /// This definition is probably too broad
 fn ssh(input: &str) -> Option<SourceVersionSpecifierPositions> {
     (
@@ -236,6 +244,13 @@ impl SourceVersionSpecifierPositions {
             .or_else(|| {
                 if matches!(quirks, Some(QuirksMode::Yarn(2..))) {
                     patch(svs)
+                } else {
+                    None
+                }
+            })
+            .or_else(|| {
+                if matches!(quirks, Some(QuirksMode::Npm | QuirksMode::Bun)) {
+                    file_suffixed(svs)
                 } else {
                     None
                 }

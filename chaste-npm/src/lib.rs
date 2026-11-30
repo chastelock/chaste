@@ -9,7 +9,7 @@ use std::{fs, io};
 use chaste_types::{
     Chastefile, ChastefileBuilder, Checksums, Dependency, DependencyBuilder, DependencyKind,
     InstallationBuilder, Integrity, LockfileVersion, ModulePath, PackageBuilder, PackageID,
-    PackageName, PackageSource, ProviderMeta, SourceVersionSpecifier,
+    PackageName, PackageSource, ProviderMeta, QuirksMode, SourceVersionSpecifier,
 };
 
 pub use crate::error::{Error, Result};
@@ -166,7 +166,8 @@ fn parse_dependencies<'a>(
             match find_pid(path, n, path_pid) {
                 Ok(pid) => {
                     let mut dep = DependencyBuilder::new(kind, self_pid, pid);
-                    let svs = SourceVersionSpecifier::new(svs.to_string())?;
+                    let svs =
+                        SourceVersionSpecifier::with_quirks(svs.to_string(), QuirksMode::Npm)?;
                     if svs.aliased_package_name().is_some()
                         || tree_package.name.as_ref().is_some_and(|tn| tn != n)
                     {
