@@ -7,7 +7,7 @@ pub use nodejs_semver::Range as VersionRange;
 use nom::branch::alt;
 use nom::bytes::complete::{is_not, tag, take_while, take_while1};
 use nom::character::complete::digit1;
-use nom::combinator::{eof, map_res, opt, recognize, rest, verify};
+use nom::combinator::{eof, map, map_res, opt, recognize, rest, verify};
 use nom::sequence::{pair, preceded, terminated};
 use nom::Parser;
 use percent_encoding::{percent_decode_str, PercentDecode};
@@ -48,6 +48,12 @@ enum SourceVersionSpecifierPositions {
     },
     NpmTag {},
     TarballURL {},
+    TarballFile {
+        type_prefix_end: usize,
+    },
+    Directory {
+        type_prefix_end: usize,
+    },
     Git {
         type_prefix_end: usize,
         pre_path_sep_offset: Option<usize>,
@@ -103,6 +109,31 @@ fn url(input: &str) -> Option<SourceVersionSpecifierPositions> {
                 SourceVersionSpecifierPositions::TarballURL {}
             }
         })
+}
+
+const FILE_EXPLICIT_PREFIX: &str = "file:";
+// https://github.com/npm/npm-package-arg/blob/31dc824945365794c9569037805a0727026647d4/lib/npa.js#L17
+const TARBALL_SUFFIXES: [&str; 3] = [".tar", ".tgz", ".tar.gz"];
+
+fn file(input: &str) -> Option<SourceVersionSpecifierPositions> {
+    alt((
+        map(tag::<&str, &str, ()>(FILE_EXPLICIT_PREFIX), |_| true),
+        map(alt((tag("/"), tag("./"), tag("../"))), |_| false),
+    ))
+    .parse(input)
+    .ok()
+    .map(|(path, explicit)| {
+        let type_prefix_end = if explicit {
+            FILE_EXPLICIT_PREFIX.len()
+        } else {
+            0
+        };
+        if TARBALL_SUFFIXES.iter().any(|s| path.ends_with(s)) {
+            SourceVersionSpecifierPositions::TarballFile { type_prefix_end }
+        } else {
+            SourceVersionSpecifierPositions::Directory { type_prefix_end }
+        }
+    })
 }
 
 /// This definition is probably too broad
@@ -191,6 +222,7 @@ impl SourceVersionSpecifierPositions {
     fn parse(svs: &str, quirks: Option<QuirksMode>) -> Result<Self> {
         npm(svs)
             .or_else(|| url(svs))
+            .or_else(|| file(svs))
             .or_else(|| github(svs))
             .or_else(|| {
                 ssh(svs).filter(|s| {
@@ -331,6 +363,57 @@ impl SourceVersionSpecifier {
             self.positions,
             SourceVersionSpecifierPositions::TarballURL { .. }
         )
+    }
+
+    /// Whether the SVS is a local file.
+    ///
+    /// # Example
+    /// ```
+    /// # use chaste_types::SourceVersionSpecifier;
+    /// let svs1 = SourceVersionSpecifier::new(
+    ///     "./balls-1.0.0.tgz".to_string()).unwrap();
+    /// assert!(svs1.is_file());
+    /// ```
+    pub fn is_file(&self) -> bool {
+        matches!(
+            self.positions,
+            SourceVersionSpecifierPositions::TarballFile { .. }
+        )
+    }
+
+    pub fn file_path(&self) -> Option<&str> {
+        match self.positions {
+            SourceVersionSpecifierPositions::TarballFile {
+                type_prefix_end, ..
+            } => Some(&self.inner[type_prefix_end..]),
+            _ => None,
+        }
+    }
+
+    /// Whether the SVS is a local file.
+    ///
+    /// # Example
+    /// ```
+    /// # use chaste_types::SourceVersionSpecifier;
+    /// let svs1 = SourceVersionSpecifier::new(
+    ///     "file:/home/lauren/chaste/chaste-npm/v3_basic".to_string()).unwrap();
+    /// assert!(svs1.is_dir());
+    /// assert_eq!(svs1.dir_path(), Some("/home/lauren/chaste/chaste-npm/v3_basic"));
+    /// ```
+    pub fn is_dir(&self) -> bool {
+        matches!(
+            self.positions,
+            SourceVersionSpecifierPositions::Directory { .. }
+        )
+    }
+
+    pub fn dir_path(&self) -> Option<&str> {
+        match self.positions {
+            SourceVersionSpecifierPositions::Directory {
+                type_prefix_end, ..
+            } => Some(&self.inner[type_prefix_end..]),
+            _ => None,
+        }
     }
 
     /// Whether the SVS chooses a git repository as the source.
@@ -519,6 +602,10 @@ pub enum SourceVersionSpecifierKind {
     NpmTag,
     /// Arbitrary tarball URL. <https://docs.npmjs.com/cli/v10/configuring-npm/package-json#urls-as-dependencies>
     TarballURL,
+    /// Filesystem path to a tarball.
+    TarballFile,
+    /// Filesystem path to a directory.
+    Directory,
     /// Git repository. <https://docs.npmjs.com/cli/v10/configuring-npm/package-json#git-urls-as-dependencies>
     Git,
     /// GitHub repository. No, not the same as [`SourceVersionSpecifierKind::Git`], it's papa's special boy.
@@ -535,6 +622,12 @@ impl SourceVersionSpecifier {
             SourceVersionSpecifierPositions::NpmTag { .. } => SourceVersionSpecifierKind::NpmTag,
             SourceVersionSpecifierPositions::TarballURL { .. } => {
                 SourceVersionSpecifierKind::TarballURL
+            }
+            SourceVersionSpecifierPositions::TarballFile { .. } => {
+                SourceVersionSpecifierKind::TarballFile
+            }
+            SourceVersionSpecifierPositions::Directory { .. } => {
+                SourceVersionSpecifierKind::Directory
             }
             SourceVersionSpecifierPositions::Git { .. } => SourceVersionSpecifierKind::Git,
             SourceVersionSpecifierPositions::GitHub { .. } => SourceVersionSpecifierKind::GitHub,
@@ -604,6 +697,14 @@ mod tests {
     fn tar_svs() -> Result<()> {
         let svs = SourceVersionSpecifier::new("https://example.com/not-a-git-repo".to_string())?;
         assert!(svs.is_tar());
+        Ok(())
+    }
+
+    #[test]
+    fn file_explicit() -> Result<()> {
+        let svs = SourceVersionSpecifier::new("file:ball.tar.gz".to_string())?;
+        assert!(svs.is_file());
+        assert_eq!(svs.file_path(), Some("ball.tar.gz"));
         Ok(())
     }
 
