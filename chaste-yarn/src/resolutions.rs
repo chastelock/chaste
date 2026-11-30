@@ -125,9 +125,13 @@ macro_rules! if_only {
 pub(crate) fn is_same_svs(one: &str, other: &str) -> bool {
     if_only!(one == other);
     if_only!(Some(one) == other.strip_prefix("npm:"));
-    // The SVS can have additional parameters added.
-    // "name@patch:name@0.1.0#./file.patch::locator=%40chastelock%2Ftestcase%40workspace%3A."
-    if_only!(Some(one) == other.rsplit_once("::").map(|s| s.0));
+    if let Some(pre_turbo) = other.rsplit_once("::").map(|s| s.0) {
+        // The SVS can have additional parameters added.
+        // "name@patch:name@0.1.0#./file.patch::locator=%40chastelock%2Ftestcase%40workspace%3A."
+        if_only!(one == pre_turbo);
+        // "../c1_workspace_basic/ligma-api" -> "file:../c1_workspace_basic/ligma-api::locator=%40chastelock%2Ftestcase%40workspace%3A."
+        if_only!(Some(one) == pre_turbo.strip_prefix("file:"));
+    }
 
     false
 }
@@ -189,6 +193,11 @@ pub(crate) fn is_same_svs_zpm(one: &str, other: &str) -> bool {
                 .ok()));
     // An empty string is added (by chaste) for workspace members
     if_only!(other.is_empty());
+    // In zpm specifically, the explicit "file:" prefix gets stripped.
+    // "file:../c1_basic" -> "../c1_basic::parent=@chastelock/testcase@workspace:@chastelock/testcase"
+    if_only!(one
+        .strip_prefix("file:")
+        .is_some_and(|p| Some(p) == other.rsplit_once("::").map(|s| s.0)));
 
     false
 }
