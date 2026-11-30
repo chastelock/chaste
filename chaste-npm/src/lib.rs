@@ -67,6 +67,11 @@ fn recognize_source(resolved: &str) -> Option<PackageSource> {
 
         r if r.starts_with("git+") => Some(PackageSource::Git { url: r.to_string() }),
 
+        // Directories have no "resolved"
+        r if r.starts_with("file:") => Some(PackageSource::TarballFile {
+            path: r.strip_prefix("file:").unwrap().to_owned(),
+        }),
+
         _ => None,
     }
 }
