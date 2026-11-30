@@ -167,7 +167,9 @@ fn parse_dependencies<'a>(
                 Ok(pid) => {
                     let mut dep = DependencyBuilder::new(kind, self_pid, pid);
                     let svs = SourceVersionSpecifier::new(svs.to_string())?;
-                    if svs.aliased_package_name().is_some() {
+                    if svs.aliased_package_name().is_some()
+                        || tree_package.name.as_ref().is_some_and(|tn| tn != n)
+                    {
                         dep.alias_name(PackageName::new(n.to_string())?);
                     }
                     dep.svs(svs);
