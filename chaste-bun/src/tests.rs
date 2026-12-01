@@ -32,6 +32,57 @@ fn text_v1_basic() -> Result<()> {
 }
 
 #[test]
+fn text_v1_file_dir() -> Result<()> {
+    let chastefile = test_workspace("text_v1_file_dir")?;
+    let mut root_deps: Vec<_> = chastefile
+        .root_package_dependencies()
+        .into_iter()
+        .map(|d| (d, chastefile.package(d.on)))
+        .collect();
+    root_deps.sort_unstable_by_key(|(_, p)| p.name());
+    let [(basic_dep, basic_pkg), (ligma_dep, ligma_pkg)] = *root_deps else {
+        panic!();
+    };
+    assert_eq!(basic_dep.alias_name().unwrap(), "basic");
+    assert_eq!(basic_dep.svs().unwrap(), "file:../text_v1_basic");
+    assert_eq!(basic_pkg.name().unwrap(), "@chastelock/test__text_v1_basic");
+    assert_eq!(basic_pkg.source_type(), Some(PackageSourceType::Directory));
+    assert_eq!(
+        ligma_dep.svs().unwrap(),
+        "../text_v1_workspace_basic/ligma-api"
+    );
+    assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+    assert_eq!(ligma_pkg.source_type(), Some(PackageSourceType::Directory));
+    Ok(())
+}
+
+#[test]
+fn text_v1_file_tgz() -> Result<()> {
+    let chastefile = test_workspace("text_v1_file_tgz")?;
+    let mut root_deps: Vec<_> = chastefile
+        .root_package_dependencies()
+        .into_iter()
+        .map(|d| (d, chastefile.package(d.on)))
+        .collect();
+    root_deps.sort_unstable_by_key(|(_, p)| p.name());
+    let [(basic_dep, basic_pkg), (_ligma_dep, ligma_pkg)] = *root_deps else {
+        panic!();
+    };
+    assert_eq!(basic_dep.alias_name().unwrap(), "basic");
+    assert_eq!(basic_pkg.name().unwrap(), "@chastelock/test__v3_basic");
+    assert_eq!(
+        basic_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
+    assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+    assert_eq!(
+        ligma_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
+    Ok(())
+}
+
+#[test]
 fn text_v1_git_ssh() -> Result<()> {
     let chastefile = test_workspace("text_v1_git_ssh")?;
     let root_deps: Vec<_> = chastefile.root_package_dependencies().into_iter().collect();
