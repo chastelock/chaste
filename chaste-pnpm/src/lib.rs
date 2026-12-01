@@ -219,6 +219,10 @@ where
                     });
                 }
             }
+        } else if let Some(path) = &pkg.resolution.directory {
+            package.source(PackageSource::Directory {
+                path: path.to_string(),
+            });
         } else if let Some(git_url) = package_svd.strip_prefix("git+") {
             package.source(PackageSource::Git {
                 url: git_url.to_string(),

@@ -92,6 +92,7 @@ pub(crate) mod lock {
     pub(crate) struct Resolution<'a> {
         pub(crate) integrity: Option<&'a str>,
         pub(crate) tarball: Option<Cow<'a, str>>,
+        pub(crate) directory: Option<Cow<'a, str>>,
     }
 
     #[derive(Debug, Deserialize)]
