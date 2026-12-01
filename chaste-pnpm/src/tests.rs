@@ -50,7 +50,10 @@ fn v9_file_dir() -> Result<()> {
     assert_eq!(basic_dep.svs().unwrap(), "file:../v9_basic");
     assert_eq!(basic_pkg.name().unwrap(), "@chastelock/test__v9_basic");
     assert_eq!(basic_pkg.source_type(), Some(PackageSourceType::Directory));
-    assert_eq!(ligma_dep.svs().unwrap(), "../v9_workspace_basic/ligma-api");
+    assert_eq!(
+        ligma_dep.svs().unwrap(),
+        "file:../v9_workspace_basic/ligma-api"
+    );
     assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
     assert_eq!(ligma_pkg.source_type(), Some(PackageSourceType::Directory));
     Ok(())

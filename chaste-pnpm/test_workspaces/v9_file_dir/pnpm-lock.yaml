@@ -12,8 +12,8 @@ importers:
         specifier: file:../v9_basic
         version: '@chastelock/test__v9_basic@file:../v9_basic'
       ligma-api:
-        specifier: ../v9_workspace_basic/ligma-api
-        version: link:../v9_workspace_basic/ligma-api
+        specifier: file:../v9_workspace_basic/ligma-api
+        version: file:../v9_workspace_basic/ligma-api
 
 packages:
 
@@ -39,6 +39,12 @@ packages:
     resolution: {integrity: sha512-NOW9QQXMoZGg/oqnVNoNTTIFEIid1627WCffUBJEdMxYApq7mNE7CpzucIPc+ZQg25Phej7IJSmX3hO+oblOtQ==}
     engines: {node: '>=0.10.0'}
 
+  ligma-api@file:../v9_workspace_basic/ligma-api:
+    resolution: {directory: ../v9_workspace_basic/ligma-api, type: directory}
+
+  long@5.3.2:
+    resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
+
 snapshots:
 
   '@chastelock/test__v9_basic@file:../v9_basic':
@@ -62,3 +68,9 @@ snapshots:
   kind-of@3.2.2:
     dependencies:
       is-buffer: 1.1.6
+
+  ligma-api@file:../v9_workspace_basic/ligma-api:
+    dependencies:
+      long: 5.3.2
+
+  long@5.3.2: {}
