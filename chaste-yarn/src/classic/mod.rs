@@ -122,6 +122,18 @@ fn parse_source<'a>(
     entry: &'a yarn::Entry,
     package_name: PackageNameBorrowed<'a>,
 ) -> Result<Option<(PackageSource, Option<&'a str>)>> {
+    if entry.resolved.is_empty() {
+        for (_, spec) in &entry.descriptors {
+            if let Some(path) = file_path(spec) {
+                return Ok(Some((
+                    PackageSource::Directory {
+                        path: path.to_owned(),
+                    },
+                    None,
+                )));
+            }
+        }
+    }
     let (url, hash) = entry
         .resolved
         .rsplit_once("#")
