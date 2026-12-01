@@ -17,26 +17,41 @@ jobs:
         image:
           - codeberg.org/chaste/rust:1.93.0-alpine3.23-nextest0.9.124-deny0.21.0
           - codeberg.org/chaste/rust:1.97.1-alpine3.24-nextest0.9.124-deny0.22.1
-        feature_flags:
-          - ''
-          - '--no-default-features'
-          - '--no-default-features -p chaste-cli --features npm'
-          - '--no-default-features -p chaste-cli --features yarn-classic'
-          - '--no-default-features -p chaste-yarn --features berry'
-          - '--no-default-features -p chaste-yarn --features classic'
-          - '--no-default-features -p chaste-yarn --features zpm'
     steps:
       - uses: actions/checkout@v6
-      - name: Run lib/bin tests
-        run: cargo nextest run --locked $feature_flags
-        env:
-          feature_flags: ${{ matrix.feature_flags }}
-      - name: Run doc tests
+      - name: Run tests
         run: |
-          if [ "$feature_flags" == "${feature_flags/-p chaste-cli}" ]; then
-            cargo test --locked --doc $feature_flags
+          feature_flag_sets=(
+            ''
+            '--no-default-features'
+            '--no-default-features -p chaste-cli --features npm'
+            '--no-default-features -p chaste-cli --features yarn-classic'
+            '--no-default-features -p chaste-yarn --features berry'
+            '--no-default-features -p chaste-yarn --features classic'
+            '--no-default-features -p chaste-yarn --features zpm'
+          )
+          failed_nextest=()
+          failed_doc=()
+          for feature_flags in "${feature_flag_sets[@]}"; do
+            echo "==> $feature_flags"
+            cargo nextest run --locked $feature_flags || failed_nextest+=("$feature_flags")
+
+            if [ "$feature_flags" == "${feature_flags/-p chaste-cli}" ]; then
+              cargo test --locked --doc $feature_flags || failed_nextest+=("$feature_flags")
+            fi
+          done
+          if [ ! "${#failed_nextest[@]}" -eq 0 ]; then
+            echo "Failed nextest runs:"
+            for failed_run in "${failed_nextest[@]}"; do
+              echo "    $failed_run"
+            done
           fi
-        env:
-          feature_flags: ${{ matrix.feature_flags }}
+          if [ ! "${#failed_doc[@]}" -eq 0 ]; then
+            echo "Failed doctests:"
+            for failed_run in "${failed_doc[@]}"; do
+              echo "    $failed_run"
+            done
+          fi
+          [ $((${#failed_nextest[@]}+${#failed_doc[@]})) -eq 0 ]
       - name: Check cargo-deny
         run: cargo deny check
