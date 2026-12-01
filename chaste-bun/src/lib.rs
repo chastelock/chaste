@@ -185,6 +185,16 @@ fn parse_contents(bun_lock: BunLock) -> Result<Chastefile<Meta>> {
                             });
                         }
                     }
+                    (_, SourceVersionSpecifierKind::TarballFile) => {
+                        pkg_builder.source(PackageSource::TarballFile {
+                            path: sv_marker.to_string(),
+                        });
+                    }
+                    (_, SourceVersionSpecifierKind::Directory) => {
+                        pkg_builder.source(PackageSource::Directory {
+                            path: sv_marker.to_string(),
+                        });
+                    }
                     (_, _) => return Err(Error::VariantMarkerMismatch(lock_key.to_string())),
                 }
                 let p = if let Some(mut patched) = patched_pkg_builder {
