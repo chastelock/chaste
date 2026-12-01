@@ -200,14 +200,24 @@ where
                 package.checksums(Checksums::Tarball(inte));
             }
         }
-        if let Some(tarball_url) = &pkg.resolution.tarball {
-            // If there is a checksum, it's a custom registry.
-            if pkg.resolution.integrity.is_some() {
-                package.source(PackageSource::Npm);
-            } else {
-                package.source(PackageSource::TarballURL {
-                    url: tarball_url.to_string(),
+        if let Some(tarball_location) = &pkg.resolution.tarball {
+            if let Some(path) = tarball_location.strip_prefix("file:") {
+                package.source(PackageSource::TarballFile {
+                    path: path.to_owned(),
                 });
+            } else {
+                debug_assert!(
+                    tarball_location.starts_with("https://")
+                        || tarball_location.starts_with("http://")
+                );
+                if pkg.resolution.integrity.is_some() {
+                    // Custom registry.
+                    package.source(PackageSource::Npm);
+                } else {
+                    package.source(PackageSource::TarballURL {
+                        url: tarball_location.to_string(),
+                    });
+                }
             }
         } else if let Some(git_url) = package_svd.strip_prefix("git+") {
             package.source(PackageSource::Git {
