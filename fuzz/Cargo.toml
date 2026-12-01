@@ -70,12 +70,12 @@ chaste-bun = { workspace = true, features = ["fuzzing"] }
 chaste-npm = { workspace = true, features = ["fuzzing"] }
 chaste-pnpm = { workspace = true, features = ["fuzzing"] }
 chaste-types.workspace = true
-chaste-yarn = {
-    workspace = true,
-    features = [
-        "berry",
-        "classic",
-        "fuzzing",
-        "zpm",
-    ]
-}
+
+[dependencies.chaste-yarn]
+workspace = true
+features = [
+    "berry",
+    "classic",
+    "fuzzing",
+    "zpm",
+]
