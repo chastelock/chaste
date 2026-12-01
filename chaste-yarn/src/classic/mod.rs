@@ -64,6 +64,19 @@ fn is_github_svs(input: &str) -> bool {
         .is_ok()
 }
 
+const EXPLICIT_FILE_PREFIX: &str = "file:";
+const FILE_PREFIXES: [&str; 3] = ["./", "../", "/"];
+
+fn file_path(url: &str) -> Option<&str> {
+    if let Some(path) = url.strip_prefix(EXPLICIT_FILE_PREFIX) {
+        return Some(path);
+    }
+    if FILE_PREFIXES.iter().any(|p| url.starts_with(p)) {
+        return Some(url);
+    }
+    None
+}
+
 fn parse_source_url(
     entry: &yarn::Entry,
     package_name: PackageNameBorrowed<'_>,
@@ -71,6 +84,10 @@ fn parse_source_url(
 ) -> Result<Option<PackageSource>> {
     Ok(if is_registry_url(package_name, entry.version, url) {
         Some(PackageSource::Npm)
+    } else if let Some(path) = file_path(url) {
+        Some(PackageSource::TarballFile {
+            path: path.to_owned(),
+        })
     } else if url.ends_with(".git") {
         Some(PackageSource::Git {
             url: url.to_string(),
@@ -114,7 +131,9 @@ fn parse_source<'a>(
         return Ok(None);
     };
     Ok(Some(match source {
-        PackageSource::Npm | PackageSource::TarballURL { .. } => (source, hash),
+        PackageSource::Npm
+        | PackageSource::TarballURL { .. }
+        | PackageSource::TarballFile { .. } => (source, hash),
         _ => (source, None),
     }))
 }
