@@ -1,0 +1,8 @@
+{
+  "name": "@chastelock/testcase",
+  "version": "0.1.0",
+  "dependencies": {
+    "basic": "file:../v9_basic",
+    "ligma-api": "../v9_workspace_basic/ligma-api"
+  }
+}

@@ -35,6 +35,54 @@ fn v9_basic() -> Result<()> {
 }
 
 #[test]
+fn v9_file_dir() -> Result<()> {
+    let chastefile = test_workspace("v9_file_dir")?;
+    let mut root_deps: Vec<_> = chastefile
+        .root_package_dependencies()
+        .into_iter()
+        .map(|d| (d, chastefile.package(d.on)))
+        .collect();
+    root_deps.sort_unstable_by_key(|(_, p)| p.name());
+    let [(basic_dep, basic_pkg), (ligma_dep, ligma_pkg)] = *root_deps else {
+        panic!();
+    };
+    assert_eq!(basic_dep.alias_name().unwrap(), "basic");
+    assert_eq!(basic_dep.svs().unwrap(), "file:../v9_basic");
+    assert_eq!(basic_pkg.name().unwrap(), "@chastelock/test__v9_basic");
+    assert_eq!(basic_pkg.source_type(), Some(PackageSourceType::Directory));
+    assert_eq!(ligma_dep.svs().unwrap(), "../v9_workspace_basic/ligma-api");
+    assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+    assert_eq!(ligma_pkg.source_type(), Some(PackageSourceType::Directory));
+    Ok(())
+}
+
+#[test]
+fn v9_file_tgz() -> Result<()> {
+    let chastefile = test_workspace("v9_file_tgz")?;
+    let mut root_deps: Vec<_> = chastefile
+        .root_package_dependencies()
+        .into_iter()
+        .map(|d| (d, chastefile.package(d.on)))
+        .collect();
+    root_deps.sort_unstable_by_key(|(_, p)| p.name());
+    let [(basic_dep, basic_pkg), (_ligma_dep, ligma_pkg)] = *root_deps else {
+        panic!();
+    };
+    assert_eq!(basic_dep.alias_name().unwrap(), "basic");
+    assert_eq!(basic_pkg.name().unwrap(), "@chastelock/test__v3_basic");
+    assert_eq!(
+        basic_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
+    assert_eq!(ligma_pkg.name().unwrap(), "ligma-api");
+    assert_eq!(
+        ligma_pkg.source_type(),
+        Some(PackageSourceType::TarballFile)
+    );
+    Ok(())
+}
+
+#[test]
 fn v9_git_ssh() -> Result<()> {
     let chastefile = test_workspace("v9_git_ssh")?;
     let root_deps: Vec<_> = chastefile.root_package_dependencies().into_iter().collect();

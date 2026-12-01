@@ -1,0 +1,78 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      basic:
+        specifier: file:basic.tar.gz
+        version: '@chastelock/test__v3_basic@file:basic.tar.gz'
+      ligma-api:
+        specifier: ./ligma.tgz
+        version: file:ligma.tgz
+
+packages:
+
+  '@chastelock/test__v3_basic@file:basic.tar.gz':
+    resolution: {integrity: sha512-YcMSUprC+HZfzz+F8eGVU6arNmD72PKpe/9sf3J0/oE9D7N4JhaomWrlL9u+HItvnfr2KxekdOkst6rlwILjIQ==, tarball: file:basic.tar.gz}
+    version: 0.0.0
+
+  is-buffer@1.1.6:
+    resolution: {integrity: sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==}
+
+  is-even@1.0.0:
+    resolution: {integrity: sha512-LEhnkAdJqic4Dbqn58A0y52IXoHWlsueqQkKfMfdEnIYG8A1sm/GHidKkS6yvXlMoRrkM34csHnXQtOqcb+Jzg==}
+    engines: {node: '>=0.10.0'}
+
+  is-number@3.0.0:
+    resolution: {integrity: sha512-4cboCqIpliH+mAvFNegjZQ4kgKc3ZUhQVr3HvWbSh5q3WH2v82ct+T2Y1hdU5Gdtorx/cLifQjqCbL7bpznLTg==}
+    engines: {node: '>=0.10.0'}
+
+  is-odd@0.1.2:
+    resolution: {integrity: sha512-Ri7C2K7o5IrUU9UEI8losXJCCD/UtsaIrkR5sxIcFg4xQ9cRJXlWA5DQvTE0yDc0krvSNLsRGXN11UPS6KyfBw==}
+    engines: {node: '>=0.10.0'}
+
+  kind-of@3.2.2:
+    resolution: {integrity: sha512-NOW9QQXMoZGg/oqnVNoNTTIFEIid1627WCffUBJEdMxYApq7mNE7CpzucIPc+ZQg25Phej7IJSmX3hO+oblOtQ==}
+    engines: {node: '>=0.10.0'}
+
+  ligma-api@file:ligma.tgz:
+    resolution: {integrity: sha512-MnT0U8qYWqM8r31W/O+cHrUSKx6hQ4H0zrLCJqK0ckdlK/peDddfoNugfqsFNuvyBuf4P3tjUFl+TtJZHzYn/g==, tarball: file:ligma.tgz}
+    version: 1.0.0
+
+  long@5.3.2:
+    resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
+
+snapshots:
+
+  '@chastelock/test__v3_basic@file:basic.tar.gz':
+    dependencies:
+      is-even: 1.0.0
+
+  is-buffer@1.1.6: {}
+
+  is-even@1.0.0:
+    dependencies:
+      is-odd: 0.1.2
+
+  is-number@3.0.0:
+    dependencies:
+      kind-of: 3.2.2
+
+  is-odd@0.1.2:
+    dependencies:
+      is-number: 3.0.0
+
+  kind-of@3.2.2:
+    dependencies:
+      is-buffer: 1.1.6
+
+  ligma-api@file:ligma.tgz:
+    dependencies:
+      long: 5.3.2
+
+  long@5.3.2: {}
