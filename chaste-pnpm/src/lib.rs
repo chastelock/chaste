@@ -190,7 +190,7 @@ where
         let version = pkg
             .version
             .as_deref()
-            .or(Some(package_svd))
+            .or(Some(package_svd).filter(|s| !s.starts_with("file:")))
             .map(|v| v.to_string());
         let mut package =
             PackageBuilder::new(Some(PackageName::new(package_name.to_string())?), version);
